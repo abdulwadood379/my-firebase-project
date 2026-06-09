@@ -1,0 +1,310 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(rgba(10, 15, 25, 0.88), rgba(10, 15, 25, 0.88)),
+    url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  color: white;
+  min-height: 100vh;
+}
+
+.app-layout { min-height: 100vh; }
+.main-content { min-height: calc(100vh - 90px); }
+
+/* ─── NAVBAR ─── */
+.navbar {
+  background: rgba(25, 25, 25, 0.75);
+  backdrop-filter: blur(12px);
+  padding: 20px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.logo-section h2 { color: #00d9ff; font-size: 30px; font-weight: bold; }
+.nav-links { display: flex; align-items: center; gap: 20px; }
+.nav-links a { color: white; text-decoration: none; font-size: 17px; transition: 0.3s; }
+.nav-links a:hover { color: #00d9ff; }
+.cart-btn {
+  background: linear-gradient(to right, #00d9ff, #00a8cc);
+  color: black !important;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: bold;
+}
+.user-name { color: #00d9ff; font-weight: bold; }
+.logout-btn {
+  padding: 12px 18px; border: none; border-radius: 10px;
+  background: crimson; color: white; cursor: pointer; transition: 0.3s;
+}
+.logout-btn:hover { transform: scale(1.05); }
+
+/* ─── LOGIN PAGE ─── */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 90px);
+  padding: 20px;
+}
+.login-box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255,255,255,0.1);
+  width: 440px;
+  padding: 45px;
+  border-radius: 25px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+.login-box h1 {
+  text-align: center;
+  margin-bottom: 8px;
+  color: #00d9ff;
+  font-size: 36px;
+  line-height: 1.2;
+}
+.login-subtitle {
+  text-align: center;
+  color: #aaa;
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+.login-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.login-box input {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.12);
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+.login-box input::placeholder { color: #ddd; }
+.login-box form button {
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(to right, #00d9ff, #00a8cc);
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  color: black;
+  margin-top: 4px;
+}
+.login-box form button:hover { transform: translateY(-2px); }
+.login-box form button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Google Button */
+.google-login-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+.google-login-btn:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-2px);
+}
+.google-login-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Login Error */
+.login-error {
+  background: rgba(220, 50, 50, 0.15);
+  border: 1px solid rgba(220, 50, 50, 0.4);
+  color: #ff9090;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Switch Login/Signup */
+.login-switch {
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: #aaa;
+}
+.switch-btn {
+  background: none;
+  border: none;
+  color: #00d9ff;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.switch-btn:hover { color: #66eeff; }
+
+/* ─── HOME PAGE ─── */
+.home-page { padding: 50px; }
+.main-heading {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 10px;
+  color: #ffffff;
+  text-shadow: 0 0 15px rgba(0,217,255,0.4);
+}
+.main-subheading {
+  text-align: center;
+  font-size: 20px;
+  color: #00d9ff;
+  margin-bottom: 40px;
+}
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+.food-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(16px);
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.35s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+.food-card:hover { transform: translateY(-10px); }
+.food-card img { width: 100%; height: 240px; object-fit: cover; }
+.food-info { padding: 22px; }
+.food-info h3 { font-size: 26px; margin-bottom: 10px; }
+.food-info p { color: #00d9ff; font-size: 24px; margin-bottom: 18px; font-weight: bold; }
+.food-info button {
+  width: 100%; padding: 14px; border: none; border-radius: 12px;
+  background: linear-gradient(to right, #ff512f, #dd2476);
+  color: white; font-size: 16px; cursor: pointer; transition: 0.3s;
+}
+.food-info button:hover { transform: scale(1.03); }
+
+/* ─── CART PAGE ─── */
+.cart-page { padding: 50px; }
+.cart-page h1 { color: #00d9ff; margin-bottom: 30px; font-size: 36px; }
+.cart-item {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 25px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cart-controls { display: flex; align-items: center; gap: 10px; }
+.cart-controls button {
+  padding: 10px 14px; border: none; border-radius: 8px;
+  cursor: pointer; background: rgba(255,255,255,0.15);
+  color: white; font-size: 16px; transition: 0.3s;
+}
+.cart-controls button:hover { background: #00d9ff; color: black; }
+.total-price { margin-top: 30px; font-size: 32px; color: #00d9ff; }
+.checkout-btn {
+  margin-top: 20px; padding: 15px 28px; border: none; border-radius: 12px;
+  background: linear-gradient(to right, #00d9ff, #00a8cc);
+  font-size: 17px; font-weight: bold; cursor: pointer; transition: 0.3s;
+  color: black;
+}
+.checkout-btn:hover { transform: translateY(-2px); }
+.checkout-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ─── CONTACT PAGE ─── */
+.contact-page { padding: 60px; text-align: center; }
+.contact-page h1 { color: #00d9ff; margin-bottom: 30px; font-size: 36px; }
+.contact-box {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  width: 520px; max-width: 100%;
+  margin: auto; padding: 35px;
+  border-radius: 22px; line-height: 2.5; font-size: 20px;
+}
+
+/* ─── ORDER HISTORY PAGE ─── */
+.order-history-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 24px;
+  transition: 0.3s;
+}
+.order-history-card:hover {
+  border-color: rgba(0, 217, 255, 0.3);
+  transform: translateY(-3px);
+}
+.order-history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  font-size: 15px;
+}
+.order-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+.order-table th {
+  text-align: left;
+  color: #00d9ff;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.order-table td {
+  padding: 12px 12px;
+  font-size: 15px;
+  color: #ddd;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.order-table tr:last-child td { border-bottom: none; }
+.order-total {
+  color: #00d9ff;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 768px) {
+  .navbar { flex-direction: column; gap: 15px; padding: 20px; }
+  .nav-links { flex-wrap: wrap; justify-content: center; }
+  .login-box { width: 100%; }
+  .login-box h1 { font-size: 28px; }
+  .food-grid { grid-template-columns: 1fr; }
+  .cart-item { flex-direction: column; text-align: center; gap: 15px; }
+  .home-page, .cart-page, .contact-page { padding: 25px; }
+  .order-history-header { flex-direction: column; gap: 8px; text-align: center; }
+}
